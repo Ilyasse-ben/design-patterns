@@ -2,6 +2,10 @@ package net.ilyasse;
 
 import net.ilyasse.agent.Agent;
 import net.ilyasse.agent.ScoringStrategy;
+import net.ilyasse.conteneur.ConteneurAgents;
+import net.ilyasse.conteneur.EcranHDMI;
+import net.ilyasse.conteneur.EcranVGA;
+import net.ilyasse.conteneur.VGAAdapter;
 import net.ilyasse.transaction.Transaction;
 import net.ilyasse.transaction.TypeTransaction;
 
@@ -75,5 +79,47 @@ public class Main {
         System.out.println("\n=== Transaction maximale ===");
         System.out.println(ilyasse.transactionMax());
         System.out.println("************************************************************************");
+        //=====================================================//
+        //============ Test de la calsse Conteneur ==========//
+        //=====================================================//
+
+        System.out.println("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Teste de la classe conteneur $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$");
+
+        // Récupération du conteneur unique
+        ConteneurAgents container = ConteneurAgents.getInstance();
+
+
+        // Ajout des agents
+        container.ajouterAgent(ilyasse);
+        container.ajouterAgent(glsid);
+
+
+        // Test de recherche
+        Agent resultat = container.rechercherAgent("Ilyasse");
+
+        System.out.println("Agent recherché : " + resultat.getNom());
+
+        // Test de l'affichage HDMI
+        container.setAfficheur(new EcranHDMI());
+        container.afficher();
+
+        // Test de l'affichage VGA avec Adapter
+        EcranVGA vga = new EcranVGA();
+
+        container.setAfficheur(new VGAAdapter(vga));
+        container.afficher();
+
+        // Test de suppression
+        container.supprimerAgent("GLSID");
+
+        System.out.println("\nAprès suppression :");
+        container.afficher();
+
+        // Test Singleton
+        ConteneurAgents container2 = ConteneurAgents.getInstance();
+
+        System.out.println("\nMême instance ? " + (container == container2));
+
+        System.out.println("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$");
     }
 }
