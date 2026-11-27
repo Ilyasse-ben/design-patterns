@@ -2,6 +2,7 @@ package net.ilyasse;
 
 import net.ilyasse.agent.Agent;
 import net.ilyasse.agent.ScoringStrategy;
+import net.ilyasse.agentFacade.AgentFacade;
 import net.ilyasse.conteneur.ConteneurAgents;
 import net.ilyasse.conteneur.EcranHDMI;
 import net.ilyasse.conteneur.EcranVGA;
@@ -121,5 +122,42 @@ public class Main {
         System.out.println("\nMême instance ? " + (container == container2));
 
         System.out.println("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$");
+        //=====================================================//
+        //============ Test de la classe AgentFacade ==========//
+        //=====================================================//
+
+        System.out.println("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% test de la classe AgentFacade %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
+        // Création de la façade
+        AgentFacade facade = new AgentFacade();
+
+        // Création des agents
+        facade.creerAgent("Ahmed");
+        facade.creerAgent("Youssef");
+
+        // Création d'une transaction
+        Transaction t3 = new Transaction.Builder()
+                .id("T003")
+                .date(new Date())
+                .montant(9000)
+                .type(TypeTransaction.VENTE)
+                .build();
+
+        // Ajouter la transaction à Ahmed
+        facade.ajouterTransaction("Ahmed", t3);
+
+        // Afficher les agents
+        facade.afficherAgents();
+
+        // Rechercher un agent
+        Agent agent = facade.rechercherAgent("Ahmed");
+
+        if (agent != null) {
+            System.out.println("Agent trouvé : " + agent.getNom());
+        }
+
+        // Supprimer un agent
+        facade.supprimerAgent("Youssef");
+        System.out.println("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
+
     }
 }
