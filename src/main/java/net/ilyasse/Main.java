@@ -1,5 +1,7 @@
 package net.ilyasse;
 
+import net.ilyasse.agent.Agent;
+import net.ilyasse.agent.ScoringStrategy;
 import net.ilyasse.transaction.Transaction;
 import net.ilyasse.transaction.TypeTransaction;
 
@@ -9,6 +11,12 @@ import java.util.Date;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
+        
+        //=====================================================//
+        //============ Test de la calsse Transaction ==========//
+        //=====================================================//
+
+        System.out.println("======================= test de la classe Transaction ============================");
 
         Transaction t1 = new Transaction.Builder()
                 .id("T001")
@@ -27,5 +35,45 @@ public class Main {
         System.out.println(t1);
         System.out.println(t2);
 
+        System.out.println("=============================================================================");
+
+        //=====================================================//
+        //============ Test de la calsse Agent ==========//
+        //=====================================================//
+
+        System.out.println("******************************* Test de la classe Agent ********************************");
+
+        // Création des agents
+        Agent ilyasse = new Agent("Ilyasse");
+        Agent glsid = new Agent("GLSID");
+
+        // glsid s'abonne à ilyasse
+
+        ilyasse.souscrire(glsid);
+
+        // ilyasse ajoute une transaction
+        System.out.println("=== Ajout d'une transaction ===");
+        ilyasse.ajouterTransaction(t1);
+
+        // Afficher les transactions d'ilyasse
+        System.out.println("\n=== Informations ilyasse ===");
+        ilyasse.afficher();
+
+        // Tester la stratégie Scoring
+        System.out.println("\n=== Changement de stratégie ===");
+
+        ScoringStrategy scoring = new ScoringStrategy();
+        glsid.setStrategie(scoring);
+
+
+        // ilyasse ajoute une deuxième transaction
+        ilyasse.ajouterTransaction(t2);
+
+        System.out.println("Solde de glsid : " + scoring.getSolde());
+
+        // Tester la transaction maximale
+        System.out.println("\n=== Transaction maximale ===");
+        System.out.println(ilyasse.transactionMax());
+        System.out.println("************************************************************************");
     }
 }
